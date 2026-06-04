@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35240312345678000195550010000001231000000128">
+      <ide>
+        <nNF>123</nNF>
+        <serie>1</serie>
+        <dhEmi>2024-03-15T10:30:00-03:00</dhEmi>
+        <natOp>VENDA DE MERCADORIA</natOp>
+      </ide>
+
+      <emit>
+        <CNPJ>12345678000195</CNPJ>
+        <xNome>EMPRESA EMITENTE LTDA</xNome>
+        <xFant>EMITENTE</xFant>
+        <enderEmit>
+          <xLgr>RUA DAS FLORES</xLgr>
+          <nro>100</nro>
+          <xBairro>CENTRO</xBairro>
+          <xMun>SAO PAULO</xMun>
+          <UF>SP</UF>
+          <CEP>01310100</CEP>
+        </enderEmit>
+      </emit>
+
+      <dest>
+        <CNPJ>98765432000188</CNPJ>
+        <xNome>EMPRESA DESTINATARIA LTDA</xNome>
+        <enderDest>
+          <xLgr>AV PAULISTA</xLgr>
+          <nro>1000</nro>
+          <xBairro>BELA VISTA</xBairro>
+          <xMun>SAO PAULO</xMun>
+          <UF>SP</UF>
+          <CEP>01310000</CEP>
+        </enderDest>
+        <email>financeiro@destinataria.com.br</email>
+      </dest>
+
+      <det nItem="1">
+        <prod>
+          <cProd>001</cProd>
+          <xProd>PRODUTO TESTE A</xProd>
+          <NCM>84713012</NCM>
+          <CFOP>5102</CFOP>
+          <uCom>UN</uCom>
+          <qCom>2.0000</qCom>
+          <vUnCom>500.0000</vUnCom>
+          <vProd>1000.00</vProd>
+        </prod>
+      </det>
+
+      <det nItem="2">
+        <prod>
+          <cProd>002</cProd>
+          <xProd>PRODUTO TESTE B</xProd>
+          <NCM>84713013</NCM>
+          <CFOP>5102</CFOP>
+          <uCom>UN</uCom>
+          <qCom>1.0000</qCom>
+          <vUnCom>500.0000</vUnCom>
+          <vProd>500.00</vProd>
+        </prod>
+      </det>
+
+      <total>
+        <ICMSTot>
+          <vNF>1500.00</vNF>
+        </ICMSTot>
+      </total>
+
+      <cobr>
+        <dup>
+          <nDup>001</nDup>
+          <dVenc>2024-04-15</dVenc>
+          <vDup>750.00</vDup>
+        </dup>
+        <dup>
+          <nDup>002</nDup>
+          <dVenc>2024-05-15</dVenc>
+          <vDup>750.00</vDup>
+        </dup>
+      </cobr>
+
+    </infNFe>
+  </NFe>
+</nfeProc>
