@@ -92,13 +92,6 @@ docker compose exec app php artisan key:generate
 docker compose exec app php artisan migrate
 ```
 
-### 6. (Opcional) Rode os seeders
-
-```bash
-docker compose exec app php artisan db:seed
-```
-
----
 
 ## Endpoints
 
