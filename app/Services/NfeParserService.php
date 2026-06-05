@@ -10,22 +10,28 @@ class NfeParserService
     public function parse(UploadedFile $file): array
     {
         $xml = $this->loadXml($file);
-        $nfe = $xml->NFe->infNFe ?? $xml->infNFe;
+
+        // registra o namespace da NF-e para poder navegar na árvore
+        $xml->registerXPathNamespace('nfe', 'http://www.portalfiscal.inf.br/nfe');
+
+        $infNFe = $xml->NFe->infNFe ?? $xml->infNFe;
 
         return [
-            'nota'         => $this->parseNota($nfe),
-            'emitente'     => $this->parseEmitente($nfe->emit),
-            'destinatario' => $this->parseDestinatario($nfe->dest),
-            'itens'        => $this->parseItens($nfe->det),
-            'parcelas'     => $this->parseParcelas($nfe->cobr->dup ?? null),
+            'nota'         => $this->parseNota($infNFe),
+            'emitente'     => $this->parseEmitente($infNFe->emit),
+            'destinatario' => $this->parseDestinatario($infNFe->dest),
+            'itens'        => $this->parseItens($infNFe->det),
+            'parcelas'     => $this->parseParcelas($infNFe->cobr->dup ?? null),
         ];
     }
-
-    
 
     private function loadXml(UploadedFile $file): SimpleXMLElement
     {
         $content = file_get_contents($file->getRealPath());
+
+        // remove o namespace para simplificar a navegação
+        $content = preg_replace('/xmlns[^=]*="[^"]*"/i', '', $content);
+        $content = preg_replace('/\s+/', ' ', $content);
 
         libxml_use_internal_errors(true);
         $xml = simplexml_load_string($content);
@@ -34,23 +40,22 @@ class NfeParserService
             $errors = libxml_get_errors();
             libxml_clear_errors();
             throw new \InvalidArgumentException(
-                'XML inválido ou corrompido: ' . $errors[0]->message ?? 'erro desconhecido'
+                'XML inválido ou corrompido: ' . ($errors[0]->message ?? 'erro desconhecido')
             );
         }
 
         return $xml;
     }
 
-    
 
     private function parseNota(SimpleXMLElement $infNFe): array
     {
         $ide = $infNFe->ide;
 
         return [
-            'chave_acesso'       => (string) $infNFe->attributes()['Id'] 
-                                        ? substr((string) $infNFe->attributes()['Id'], 3) 
-                                        : '',
+            'chave_acesso'       => (string) $infNFe->attributes()['Id']
+                ? substr((string) $infNFe->attributes()['Id'], 3)
+                : '',
             'numero'             => (string) $ide->nNF,
             'serie'              => (string) $ide->serie,
             'data_emissao'       => date('Y-m-d', strtotime((string) $ide->dhEmi ?: (string) $ide->dEmi)),
@@ -59,7 +64,7 @@ class NfeParserService
         ];
     }
 
-    
+
 
     private function parseEmitente(SimpleXMLElement $emit): array
     {
@@ -78,7 +83,7 @@ class NfeParserService
         ];
     }
 
-  
+
 
     private function parseDestinatario(SimpleXMLElement $dest): array
     {
@@ -97,7 +102,7 @@ class NfeParserService
         ];
     }
 
-  
+
 
     private function parseItens(mixed $det): array
     {
@@ -121,7 +126,7 @@ class NfeParserService
         return $itens;
     }
 
-   
+
 
     private function parseParcelas(mixed $dup): array
     {
