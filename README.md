@@ -46,7 +46,7 @@ app/
 ### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/seu-usuario/nfe-api.git
+https://github.com/elvictor013/Backend-Laravel-API-NF-e-Financeiro-.git
 cd nfe-api
 ```
 
